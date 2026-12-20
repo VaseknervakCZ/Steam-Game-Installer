@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="cs">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex,nofollow">
+  <title>Sdílené soubory 9WB5RR</title>
+  <style>
+    :root { color-scheme: dark; font-family: Segoe UI, sans-serif; }
+    body { margin: 0; min-height: 100vh; display: grid; place-items: center;
+      background: #10131b; color: #eef1f8; }
+    main { box-sizing: border-box; width: min(680px, calc(100% - 32px)); padding: 32px;
+      border: 1px solid #303747; border-radius: 18px; background: #191e29; }
+    h1 { margin: 0 0 8px; font-size: 26px; }
+    p { color: #aab3c4; line-height: 1.5; }
+    ul { list-style: none; margin: 22px 0 0; padding: 0; }
+    li { display: flex; align-items: center; justify-content: space-between; gap: 16px;
+      padding: 14px 0; border-top: 1px solid #303747; overflow-wrap: anywhere; }
+    button { flex: 0 0 auto; border: 0; border-radius: 9px; padding: 10px 15px;
+      background: #6378f5; color: white; font-weight: 600; cursor: pointer; }
+    button:disabled { opacity: .55; cursor: wait; }
+    #status { min-height: 1.5em; margin-top: 12px; color: #aab3c4; }
+    @media (max-width: 480px) { main { padding: 22px; } li { align-items: flex-start; } }
+  </style>
+</head>
+<body>
+  <main>
+    <h1>Sdílené soubory</h1>
+    <p>Kód: <strong>9WB5RR</strong><br>
+      Platnost do: 20.12.2026 04:00 UTC</p>
+    <ul><li><span>1106840.lua</span><button type="button" data-url="https://raw.githubusercontent.com/VaseknervakCZ/Zamky-pro-Nastroj/main/shares/9WB5RR/1106840.lua" data-name="1106840.lua">Stáhnout</button></li><li><span>1106841_3101245554309201351.manifest</span><button type="button" data-url="https://raw.githubusercontent.com/VaseknervakCZ/Zamky-pro-Nastroj/main/shares/9WB5RR/1106841_3101245554309201351.manifest" data-name="1106841_3101245554309201351.manifest">Stáhnout</button></li><li><span>2659380_7434043180377171509.manifest</span><button type="button" data-url="https://raw.githubusercontent.com/VaseknervakCZ/Zamky-pro-Nastroj/main/shares/9WB5RR/2659380_7434043180377171509.manifest" data-name="2659380_7434043180377171509.manifest">Stáhnout</button></li></ul>
+    <p id="status" role="status"></p>
+  </main>
+  <script>
+    const status = document.getElementById("status");
+    const expiresAt = 1797739212372;
+    const downloadButtons = document.querySelectorAll("button[data-url]");
+    function checkExpiry() {
+      if (Date.now() < expiresAt) return false;
+      downloadButtons.forEach((button) => { button.disabled = true; });
+      status.textContent = "Platnost sdílení vypršela.";
+      return true;
+    }
+    checkExpiry();
+    window.setInterval(checkExpiry, 30000);
+    downloadButtons.forEach((button) => {
+      button.addEventListener("click", async () => {
+        if (checkExpiry()) return;
+        button.disabled = true;
+        status.textContent = "Připravuji stažení…";
+        try {
+          const response = await fetch(button.dataset.url);
+          if (!response.ok) throw new Error(`HTTP ${response.status}`);
+          const blobUrl = URL.createObjectURL(await response.blob());
+          const link = document.createElement("a");
+          link.href = blobUrl;
+          link.download = button.dataset.name;
+          document.body.appendChild(link);
+          link.click();
+          link.remove();
+          window.setTimeout(() => URL.revokeObjectURL(blobUrl), 60000);
+          status.textContent = "Stažení bylo zahájeno.";
+        } catch (error) {
+          status.textContent = `Stažení se nepodařilo: ${error.message}`;
+        } finally {
+          button.disabled = false;
+        }
+      });
+    });
+  </script>
+</body>
+</html>
