@@ -1,0 +1,128 @@
+<!doctype html>
+<html lang="cs">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex,nofollow">
+  <title>Sdílené soubory Q8524Y</title>
+  <style>
+    :root { color-scheme: dark; font-family: "Segoe UI", sans-serif; }
+    * { box-sizing: border-box; }
+    body { margin: 0; min-height: 100vh; padding: 36px 16px; background: #10131b; color: #eef1f8; }
+    main { width: min(960px, 100%); margin: 0 auto; padding: 32px;
+      border: 1px solid #303747; border-radius: 18px; background: #191e29;
+      box-shadow: 0 20px 60px #0005; }
+    .eyebrow { color: #9daafc; font-size: 12px; font-weight: 700; letter-spacing: .12em;
+      text-transform: uppercase; }
+    h1 { margin: 8px 0; font-size: clamp(24px, 4vw, 32px); }
+    p { color: #aab3c4; line-height: 1.55; }
+    .meta { margin: 0 0 24px; }
+    .targets { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px;
+      margin: 22px 0; }
+    .target-card { min-width: 0; padding: 16px; border: 1px solid #303747;
+      border-radius: 12px; background: #141923; }
+    .target-card strong { display: block; margin-bottom: 8px; }
+    .target-card code { color: #bfc8ff; overflow-wrap: anywhere; }
+    .hint { margin: 10px 0 0; font-size: 13px; }
+    .table-wrap { overflow-x: auto; border: 1px solid #303747; border-radius: 12px; }
+    table { width: 100%; border-collapse: collapse; text-align: left; }
+    th, td { padding: 13px 15px; border-bottom: 1px solid #303747; }
+    th { color: #aab3c4; font-size: 12px; text-transform: uppercase; letter-spacing: .06em; }
+    tbody tr:last-child td { border-bottom: 0; }
+    .file-name { font-weight: 600; overflow-wrap: anywhere; }
+    .badge { display: inline-block; padding: 4px 9px; border-radius: 999px;
+      background: #2a3150; color: #c5ccff; font-size: 12px; }
+    .destination { color: #aab3c4; font-family: Consolas, monospace; font-size: 13px; }
+    .controls { display: flex; flex-wrap: wrap; align-items: center; gap: 12px; margin-top: 20px; }
+    button { border: 0; border-radius: 9px; padding: 11px 16px; color: white;
+      font-weight: 650; cursor: pointer; }
+    button:disabled { opacity: .55; cursor: not-allowed; }
+    #downloadInstaller { background: #6378f5; }
+    #downloadArchive { background: #303747; }
+    #status { min-height: 1.5em; margin: 14px 0 0; }
+    @media (max-width: 680px) {
+      main { padding: 22px; }
+      .targets { grid-template-columns: 1fr; }
+      th, td { padding: 11px 10px; }
+    }
+  </style>
+</head>
+<body>
+  <main>
+    <span class="eyebrow">Steam Game Installer · Sdílení</span>
+    <h1>Sdílené soubory</h1>
+    <p class="meta">Kód: <strong>Q8524Y</strong> · Platnost do: 20.12.2026 21:03 UTC
+      <br>2 souborů připraveno ke stažení.</p>
+
+    <section aria-label="Cílové složky">
+      <div class="targets">
+        <div class="target-card">
+          <strong>Lua soubory</strong>
+          <code id="luaPath">C:\Program Files (x86)\Steam\config\stplug-in</code>
+        </div>
+        <div class="target-card">
+          <strong>Manifesty</strong>
+          <code id="manifestPath">C:\Program Files (x86)\Steam\depotcache</code>
+        </div>
+      </div>
+      <p class="hint">Instalátor použije tyto výchozí cesty; při spuštění můžeš zadat jinou Steam složku.
+        Pokud Windows zápis odmítne, spusť instalátor jako správce.</p>
+    </section>
+
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th>Soubor</th><th>Typ</th><th>Cílová složka</th></tr></thead>
+        <tbody><tr><td class="file-name">1106840.lua</td><td><span class="badge">Lua</span></td><td class="destination">config\stplug-in</td></tr><tr><td class="file-name">1106841_3101245554309201351.manifest</td><td><span class="badge">Manifest</span></td><td class="destination">depotcache</td></tr></tbody>
+      </table>
+    </div>
+    <div class="controls">
+      <button id="downloadInstaller" type="button"
+        data-url="https://raw.githubusercontent.com/VaseknervakCZ/Zamky-pro-Nastroj/main/shares/Q8524Y/Q8524Y_install.bat"
+        data-name="Q8524Y_install.bat">Stáhnout instalační BAT</button>
+      <button id="downloadArchive" type="button"
+        data-url="https://raw.githubusercontent.com/VaseknervakCZ/Zamky-pro-Nastroj/main/shares/Q8524Y/Q8524Y.zip"
+        data-name="Q8524Y.zip">Stáhnout ZIP</button>
+    </div>
+    <p class="hint">BAT stáhne ZIP do dočasné složky, rozbalí ho, zkopíruje soubory a po úspěchu dočasná data odstraní.
+      ZIP můžeš stáhnout samostatně pro ruční instalaci.</p>
+    <p id="status" role="status"></p>
+  </main>
+  <script>
+    const status = document.getElementById("status");
+    const expiresAt = 1797800615549;
+    const downloadButtons = [...document.querySelectorAll("button[data-url]")];
+    function checkExpiry() {
+      if (Date.now() < expiresAt) return false;
+      downloadButtons.forEach((button) => { button.disabled = true; });
+      status.textContent = "Platnost sdílení vypršela.";
+      return true;
+    }
+    checkExpiry();
+    window.setInterval(checkExpiry, 30000);
+    downloadButtons.forEach((button) => {
+      button.addEventListener("click", async () => {
+        if (checkExpiry()) return;
+        button.disabled = true;
+        status.textContent = "Připravuji stažení…";
+        try {
+          const response = await fetch(button.dataset.url);
+          if (!response.ok) throw new Error(`HTTP ${response.status}`);
+          const blobUrl = URL.createObjectURL(await response.blob());
+          const link = document.createElement("a");
+          link.href = blobUrl;
+          link.download = button.dataset.name;
+          document.body.appendChild(link);
+          link.click();
+          link.remove();
+          window.setTimeout(() => URL.revokeObjectURL(blobUrl), 60000);
+          status.textContent = "Stažení bylo zahájeno.";
+        } catch (error) {
+          status.textContent = `Stažení se nepodařilo: ${error.message}`;
+        } finally {
+          button.disabled = checkExpiry();
+        }
+      });
+    });
+  </script>
+</body>
+</html>
