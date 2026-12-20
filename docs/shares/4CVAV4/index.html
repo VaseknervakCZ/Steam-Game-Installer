@@ -1,0 +1,238 @@
+<!doctype html>
+<html lang="cs">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex,nofollow">
+  <title>Sdílené soubory 4CVAV4</title>
+  <style>
+    :root { color-scheme: dark; font-family: "Segoe UI", sans-serif; }
+    * { box-sizing: border-box; }
+    body { margin: 0; min-height: 100vh; padding: 36px 16px; background: #10131b; color: #eef1f8; }
+    main { width: min(960px, 100%); margin: 0 auto; padding: 32px;
+      border: 1px solid #303747; border-radius: 18px; background: #191e29;
+      box-shadow: 0 20px 60px #0005; }
+    .eyebrow { color: #9daafc; font-size: 12px; font-weight: 700; letter-spacing: .12em;
+      text-transform: uppercase; }
+    h1 { margin: 8px 0; font-size: clamp(24px, 4vw, 32px); }
+    p { color: #aab3c4; line-height: 1.55; }
+    .meta { margin: 0 0 24px; }
+    .targets { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px;
+      margin: 22px 0; }
+    .target-card { min-width: 0; padding: 16px; border: 1px solid #303747;
+      border-radius: 12px; background: #141923; }
+    .target-card strong { display: block; margin-bottom: 8px; }
+    .target-card code { color: #bfc8ff; overflow-wrap: anywhere; }
+    .hint { margin: 10px 0 0; font-size: 13px; }
+    .table-wrap { overflow-x: auto; border: 1px solid #303747; border-radius: 12px; }
+    table { width: 100%; border-collapse: collapse; text-align: left; }
+    th, td { padding: 13px 15px; border-bottom: 1px solid #303747; }
+    th { color: #aab3c4; font-size: 12px; text-transform: uppercase; letter-spacing: .06em; }
+    tbody tr:last-child td { border-bottom: 0; }
+    .file-name { font-weight: 600; overflow-wrap: anywhere; }
+    .badge { display: inline-block; padding: 4px 9px; border-radius: 999px;
+      background: #2a3150; color: #c5ccff; font-size: 12px; }
+    .destination, .file-status { color: #aab3c4; font-family: Consolas, monospace; font-size: 13px; }
+    .controls { display: flex; flex-wrap: wrap; align-items: center; gap: 12px; margin-top: 20px; }
+    button { border: 0; border-radius: 9px; padding: 11px 16px; color: white;
+      font-weight: 650; cursor: pointer; }
+    button:disabled { opacity: .55; cursor: not-allowed; }
+    #chooseSteam { background: #303747; }
+    #downloadAll { background: #6378f5; }
+    #status { min-height: 1.5em; margin: 14px 0 0; }
+    @media (max-width: 680px) {
+      main { padding: 22px; }
+      .targets { grid-template-columns: 1fr; }
+      th, td { padding: 11px 10px; }
+    }
+  </style>
+</head>
+<body>
+  <main>
+    <span class="eyebrow">Steam Game Installer · Sdílení</span>
+    <h1>Sdílené soubory</h1>
+    <p class="meta">Kód: <strong>4CVAV4</strong> · Platnost do: 20.12.2026 04:16 UTC
+      <br>2 souborů připraveno ke stažení.</p>
+
+    <section aria-label="Cílové složky">
+      <div class="targets">
+        <div class="target-card">
+          <strong>Lua soubory</strong>
+          <code id="luaPath">C:\Program Files (x86)\Steam\config\stplug-in</code>
+        </div>
+        <div class="target-card">
+          <strong>Manifesty</strong>
+          <code id="manifestPath">C:\Program Files (x86)\Steam\depotcache</code>
+        </div>
+      </div>
+      <p class="hint">Vyber kořenovou složku Steamu. Prohlížeč pak uloží Lua do
+        <code>config\stplug-in</code> a manifesty do <code>depotcache</code>.
+        Po prvním výběru se složka zapamatuje v tomto prohlížeči; později ji můžeš změnit.
+        Úplnou místní cestu prohlížeč z bezpečnostních důvodů nezobrazuje.</p>
+    </section>
+
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th>Soubor</th><th>Typ</th><th>Cílová složka</th><th>Stav</th></tr></thead>
+        <tbody><tr data-url="https://raw.githubusercontent.com/VaseknervakCZ/Zamky-pro-Nastroj/main/shares/4CVAV4/1106840.lua" data-name="1106840.lua" data-target="lua"><td class="file-name">1106840.lua</td><td><span class="badge">Lua</span></td><td class="destination">config\stplug-in</td><td class="file-status">Čeká</td></tr><tr data-url="https://raw.githubusercontent.com/VaseknervakCZ/Zamky-pro-Nastroj/main/shares/4CVAV4/1106841_3101245554309201351.manifest" data-name="1106841_3101245554309201351.manifest" data-target="manifest"><td class="file-name">1106841_3101245554309201351.manifest</td><td><span class="badge">Manifest</span></td><td class="destination">depotcache</td><td class="file-status">Čeká</td></tr></tbody>
+      </table>
+    </div>
+    <div class="controls">
+      <button id="chooseSteam" type="button">Vybrat Steam složku</button>
+      <button id="downloadAll" type="button" disabled>Stáhnout všechno</button>
+    </div>
+    <p id="status" role="status">Nejprve vyber kořenovou složku Steamu.</p>
+  </main>
+  <script>
+    const status = document.getElementById("status");
+    const expiresAt = 1797740177076;
+    const rows = [...document.querySelectorAll("tbody tr[data-url]")];
+    const chooseSteamButton = document.getElementById("chooseSteam");
+    const downloadAllButton = document.getElementById("downloadAll");
+    const luaPath = document.getElementById("luaPath");
+    const manifestPath = document.getElementById("manifestPath");
+    let steamRoot = null;
+    let savedSteamRoot = null;
+    function openDirectoryDatabase() {
+      return new Promise((resolve, reject) => {
+        const request = indexedDB.open("steam-game-installer-share", 1);
+        request.onupgradeneeded = () => request.result.createObjectStore("settings");
+        request.onsuccess = () => resolve(request.result);
+        request.onerror = () => reject(request.error);
+      });
+    }
+    async function readSavedSteamRoot() {
+      const database = await openDirectoryDatabase();
+      return new Promise((resolve, reject) => {
+        const transaction = database.transaction("settings", "readonly");
+        const request = transaction.objectStore("settings").get("steamRoot");
+        request.onsuccess = () => resolve(request.result || null);
+        request.onerror = () => reject(request.error);
+        transaction.oncomplete = () => database.close();
+        transaction.onerror = () => {
+          database.close();
+          reject(transaction.error);
+        };
+      });
+    }
+    async function saveSteamRoot(handle) {
+      const database = await openDirectoryDatabase();
+      try {
+        await new Promise((resolve, reject) => {
+          const transaction = database.transaction("settings", "readwrite");
+          transaction.objectStore("settings").put(handle, "steamRoot");
+          transaction.oncomplete = resolve;
+          transaction.onerror = () => reject(transaction.error);
+          transaction.onabort = () => reject(transaction.error);
+        });
+      } finally {
+        database.close();
+      }
+    }
+    function activateSteamRoot(handle) {
+      steamRoot = handle;
+      luaPath.textContent = `${handle.name}\\config\\stplug-in`;
+      manifestPath.textContent = `${handle.name}\\depotcache`;
+      downloadAllButton.disabled = false;
+      chooseSteamButton.textContent = "Změnit Steam složku";
+      status.textContent = `Používá se Steam složka: ${handle.name}`;
+    }
+    function checkExpiry() {
+      if (Date.now() < expiresAt) return false;
+      chooseSteamButton.disabled = true;
+      downloadAllButton.disabled = true;
+      status.textContent = "Platnost sdílení vypršela.";
+      return true;
+    }
+    if (typeof window.showDirectoryPicker !== "function") {
+      chooseSteamButton.disabled = true;
+      status.textContent = "Přímé ukládání vyžaduje aktuální Chrome nebo Edge.";
+    } else if ("indexedDB" in window) {
+      readSavedSteamRoot().then(async (handle) => {
+        if (!handle || checkExpiry()) return;
+        savedSteamRoot = handle;
+        try {
+          if (await handle.queryPermission({ mode: "readwrite" }) === "granted") {
+            activateSteamRoot(handle);
+          } else {
+            chooseSteamButton.textContent = "Použít uloženou složku / vybrat jinou";
+            status.textContent = "Je potřeba znovu povolit přístup k uložené Steam složce.";
+          }
+        } catch (error) {
+          status.textContent = `Uloženou složku nelze obnovit: ${error.message}`;
+        }
+      }).catch(() => {
+        status.textContent = "Vyber kořenovou složku Steamu.";
+      });
+    }
+    checkExpiry();
+    window.setInterval(checkExpiry, 30000);
+    chooseSteamButton.addEventListener("click", async () => {
+      if (checkExpiry()) return;
+      try {
+        if (!steamRoot && savedSteamRoot) {
+          const permission = await savedSteamRoot.requestPermission({ mode: "readwrite" });
+          if (permission === "granted") {
+            activateSteamRoot(savedSteamRoot);
+            return;
+          }
+        }
+        const options = { mode: "readwrite" };
+        if (savedSteamRoot) options.startIn = savedSteamRoot;
+        const selectedRoot = await window.showDirectoryPicker(options);
+        savedSteamRoot = selectedRoot;
+        activateSteamRoot(selectedRoot);
+        try {
+          await saveSteamRoot(selectedRoot);
+        } catch (error) {
+          status.textContent = `Složka je vybrána, ale nelze ji zapamatovat: ${error.message}`;
+        }
+      } catch (error) {
+        if (error.name !== "AbortError") status.textContent = `Složku se nepodařilo vybrat: ${error.message}`;
+      }
+    });
+    downloadAllButton.addEventListener("click", async () => {
+      if (checkExpiry() || !steamRoot) return;
+      chooseSteamButton.disabled = true;
+      downloadAllButton.disabled = true;
+      let downloaded = 0;
+      const failures = [];
+      try {
+        const configDirectory = await steamRoot.getDirectoryHandle("config", { create: true });
+        const destinations = {
+          lua: await configDirectory.getDirectoryHandle("stplug-in", { create: true }),
+          manifest: await steamRoot.getDirectoryHandle("depotcache", { create: true })
+        };
+        for (const row of rows) {
+          const name = row.dataset.name;
+          row.querySelector(".file-status").textContent = "Stahuji…";
+          status.textContent = `Stahuji ${downloaded + failures.length + 1}/${rows.length}: ${name}`;
+          try {
+            const response = await fetch(row.dataset.url);
+            if (!response.ok) throw new Error(`HTTP ${response.status}`);
+            const fileHandle = await destinations[row.dataset.target].getFileHandle(name, { create: true });
+            const writable = await fileHandle.createWritable();
+            await writable.write(await response.blob());
+            await writable.close();
+            downloaded += 1;
+            row.querySelector(".file-status").textContent = "Hotovo";
+          } catch (error) {
+            failures.push(`${name} (${error.message})`);
+            row.querySelector(".file-status").textContent = "Chyba";
+          }
+        }
+        status.textContent = failures.length
+          ? `Dokončeno: ${downloaded}/${rows.length}. Nepodařilo se: ${failures.join(", ")}`
+          : `Hotovo. Uloženo ${downloaded} souborů do vybraných složek Steamu.`;
+      } catch (error) {
+        status.textContent = `Stažení se nepodařilo: ${error.message}`;
+      } finally {
+        if (!checkExpiry() && typeof window.showDirectoryPicker === "function") {
+          chooseSteamButton.disabled = false;
+          downloadAllButton.disabled = !steamRoot;
+        }
+      }
+    });
+  </script>
+</body>
+</html>
